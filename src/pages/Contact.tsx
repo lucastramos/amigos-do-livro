@@ -10,6 +10,7 @@ export default function Contact() {
   ]
   return (
     <div className="mx-auto max-w-2xl">
+      <img src="/brand/logo-horizontal-fundo-claro.svg" alt="" aria-hidden className="mb-6 h-14 w-auto" />
       <PageTitle sub="Procurando um título que não está no site? A gente encomenda para você.">Contato</PageTitle>
       <div className="card divide-y divide-ink/10">
         {rows.map(({ icon: Icon, t, d }) => (

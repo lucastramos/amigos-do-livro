@@ -51,7 +51,8 @@ export default function Login() {
 
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="mb-6 text-center font-serif text-3xl">
+      <img src="/brand/icone-transparente.svg" alt="" aria-hidden className="mx-auto mb-3 size-16" />
+      <h1 className="mb-6 text-center font-serif text-3xl font-extrabold">
         {mode === 'entrar' ? 'Entrar' : mode === 'cadastrar' ? 'Criar conta' : 'Recuperar senha'}
       </h1>
       <form onSubmit={submit} className="card space-y-4 p-6">

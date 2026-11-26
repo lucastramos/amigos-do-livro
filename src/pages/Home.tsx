@@ -34,20 +34,23 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-2xl bg-forest px-6 py-14 text-white sm:px-12">
-        <div className="max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-sun">{STORE.name}</p>
-          <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">{STORE.tagline}</h1>
-          <p className="mt-4 text-white/80">Encontre seu próximo livro, compre online e receba em casa ou retire na loja.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/catalogo" className="btn-sun">Explorar catálogo</Link>
-            <Link to="/catalogo?ofertas=1" className="btn border border-white/40 text-white hover:bg-white/10">Ver ofertas</Link>
-          </div>
+      <section className="relative overflow-hidden rounded-2xl border border-ink/10 bg-white px-6 py-10 sm:px-12 sm:py-14">
+        <div aria-hidden className="absolute inset-x-0 top-0 flex h-1.5">
+          <span className="flex-1 bg-forest" /><span className="flex-1 bg-sun" /><span className="flex-1 bg-ink" />
         </div>
-        <div aria-hidden className="pointer-events-none absolute -right-10 bottom-0 hidden h-full items-end gap-2 pr-16 sm:flex">
-          {[180, 230, 200, 260, 210].map((h, i) => (
-            <div key={i} style={{ height: h }} className={`w-10 rounded-t-sm ${['bg-sun', 'bg-white/85', 'bg-forest-dark', 'bg-sun-dark', 'bg-white/60'][i]}`} />
-          ))}
+        <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-forest">Distribuidora de livros</p>
+            <h1 className="mt-3 font-serif text-4xl font-extrabold leading-tight text-ink sm:text-5xl">
+              Livros e papelaria para <span className="text-forest">todas as estantes</span>
+            </h1>
+            <p className="mt-4 text-ink/70">Encontre seu próximo livro, compre online e receba em casa ou retire na loja.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/catalogo" className="btn-sun px-5">Explorar catálogo</Link>
+              <Link to="/catalogo?ofertas=1" className="btn-outline px-5">Ver ofertas</Link>
+            </div>
+          </div>
+          <img src="/brand/icone-transparente.svg" alt="" aria-hidden className="hidden w-56 md:block lg:w-64" />
         </div>
       </section>
 

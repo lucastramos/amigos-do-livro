@@ -37,7 +37,7 @@ export function SetupNotice() {
 export function PageTitle({ children, sub }: { children: ReactNode; sub?: ReactNode }) {
   return (
     <div className="mb-6">
-      <h1 className="font-serif text-3xl">{children}</h1>
+      <h1 className="font-serif text-3xl font-extrabold">{children}</h1>
       {sub && <p className="mt-1 text-sm text-ink/60">{sub}</p>}
     </div>
   )

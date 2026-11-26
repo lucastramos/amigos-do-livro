@@ -11,7 +11,7 @@ export default function AdminLayout() {
   return (
     <>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-serif text-3xl">Painel</h1>
+        <h1 className="flex items-center gap-3 font-serif text-3xl font-extrabold"><img src="/brand/icone-azul.svg" alt="" aria-hidden className="size-10" /> Painel</h1>
         <nav className="flex gap-1 rounded-lg bg-paper-dark p-1">
           {tabs.map(t => (
             <NavLink key={t.to} to={t.to} end={t.end}

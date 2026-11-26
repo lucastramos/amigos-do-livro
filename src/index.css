@@ -3,9 +3,9 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Nunito", ui-rounded, system-ui, sans-serif;
-  --color-paper: #f7f5f0;
-  --color-paper-dark: #e9e5dc;
-  --color-ink: #1d1b18;
+  --color-paper: #ffffff; /* base: 76% branco */
+  --color-paper-dark: #f1f3f6;
+  --color-ink: #111111; /* preto */
   --color-forest: #2f5492; /* azul da marca */
   --color-forest-light: #3b66ab;
   --color-forest-dark: #22406f;
@@ -21,12 +21,13 @@ body {
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
 }
-@utility btn-primary { @apply btn bg-forest text-paper hover:bg-forest-light; }
+@utility btn-primary { @apply btn bg-forest text-white hover:bg-forest-light; }
 @utility btn-outline { @apply btn border border-ink/20 hover:bg-ink/5; }
+@utility btn-dark { @apply btn bg-ink text-white hover:bg-ink/85; }
 @utility btn-sun { @apply btn bg-sun text-forest-dark font-semibold hover:bg-[#f5c454]; }
 @utility btn-danger  { @apply btn bg-clay text-white hover:opacity-90; }
 @utility input {
   @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15;
 }
 @utility label { @apply mb-1 block text-sm font-medium text-ink/80; }
-@utility card  { @apply rounded-xl border border-ink/10 bg-white; }
+@utility card  { @apply rounded-xl border border-ink/10 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]; }
