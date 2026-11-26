@@ -2,13 +2,16 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, serif;
-  --color-paper: #f6f1e7;
-  --color-paper-dark: #ece4d3;
+  --font-serif: "Nunito", ui-rounded, system-ui, sans-serif;
+  --color-paper: #f7f5f0;
+  --color-paper-dark: #e9e5dc;
   --color-ink: #1d1b18;
-  --color-forest: #1f3d33;
-  --color-forest-light: #2d5747;
+  --color-forest: #2f5492; /* azul da marca */
+  --color-forest-light: #3b66ab;
+  --color-forest-dark: #22406f;
   --color-clay: #b5532f;
+  --color-sun: #f2b632; /* amarelo da marca */
+  --color-sun-dark: #d99a12;
 }
 
 body {
@@ -20,6 +23,7 @@ body {
 }
 @utility btn-primary { @apply btn bg-forest text-paper hover:bg-forest-light; }
 @utility btn-outline { @apply btn border border-ink/20 hover:bg-ink/5; }
+@utility btn-sun { @apply btn bg-sun text-forest-dark font-semibold hover:bg-[#f5c454]; }
 @utility btn-danger  { @apply btn bg-clay text-white hover:opacity-90; }
 @utility input {
   @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/15;

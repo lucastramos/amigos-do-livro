@@ -1,7 +1,8 @@
 // Ajuste aqui os dados da livraria.
 export const STORE = {
-  name: 'Amigos do Livro',
-  tagline: 'Livros para todas as estantes',
+  name: 'Amigos do Livro e Papelaria',
+  shortName: 'Amigos do Livro',
+  tagline: 'Livros e papelaria para todas as estantes',
   whatsapp: '5562999999999', // DDI + DDD + número, só dígitos
   email: 'contato@livraria.com.br',
   address: 'Endereço da loja, Cidade - UF',

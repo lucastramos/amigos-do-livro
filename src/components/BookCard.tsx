@@ -9,7 +9,7 @@ export function BookCard({ book }: { book: Book }) {
     <Link to={`/livro/${book.id}`} className="group flex flex-col gap-2">
       <div className="relative transition group-hover:-translate-y-1">
         <BookCover book={book} />
-        {promo && <span className="absolute left-2 top-2 rounded bg-clay px-1.5 py-0.5 text-[11px] font-semibold text-white">Oferta</span>}
+        {promo && <span className="absolute left-2 top-2 rounded bg-sun px-1.5 py-0.5 text-[11px] font-bold text-forest-dark">Oferta</span>}
         {book.stock === 0 && <span className="absolute inset-x-2 bottom-2 rounded bg-ink/80 py-1 text-center text-[11px] text-white">Esgotado</span>}
       </div>
       <div>

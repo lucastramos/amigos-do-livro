@@ -34,19 +34,19 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-2xl bg-forest px-6 py-14 text-paper sm:px-12">
+      <section className="relative overflow-hidden rounded-2xl bg-forest px-6 py-14 text-white sm:px-12">
         <div className="max-w-xl">
-          <p className="text-sm uppercase tracking-widest text-paper/60">{STORE.name}</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-sun">{STORE.name}</p>
           <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">{STORE.tagline}</h1>
-          <p className="mt-4 text-paper/80">Encontre seu próximo livro, compre online e receba em casa ou retire na loja.</p>
+          <p className="mt-4 text-white/80">Encontre seu próximo livro, compre online e receba em casa ou retire na loja.</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/catalogo" className="btn bg-paper text-forest hover:bg-white">Explorar catálogo</Link>
-            <Link to="/catalogo?ofertas=1" className="btn border border-paper/30 hover:bg-paper/10">Ver ofertas</Link>
+            <Link to="/catalogo" className="btn-sun">Explorar catálogo</Link>
+            <Link to="/catalogo?ofertas=1" className="btn border border-white/40 text-white hover:bg-white/10">Ver ofertas</Link>
           </div>
         </div>
         <div aria-hidden className="pointer-events-none absolute -right-10 bottom-0 hidden h-full items-end gap-2 pr-16 sm:flex">
           {[180, 230, 200, 260, 210].map((h, i) => (
-            <div key={i} style={{ height: h }} className={`w-10 rounded-t-sm ${['bg-clay', 'bg-paper/80', 'bg-[#3b4a6b]', 'bg-paper-dark', 'bg-[#6b4e3b]'][i]}`} />
+            <div key={i} style={{ height: h }} className={`w-10 rounded-t-sm ${['bg-sun', 'bg-white/85', 'bg-forest-dark', 'bg-sun-dark', 'bg-white/60'][i]}`} />
           ))}
         </div>
       </section>
