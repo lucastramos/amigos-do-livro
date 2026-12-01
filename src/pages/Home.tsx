@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Store, Truck, MessageCircle } from 'lucide-react'
 import { STORE } from '../config'
-import { fetchBooks, fetchCategories } from '../lib/api'
+import { fetchBooks, fetchCategories, fetchSchools } from '../lib/api'
+import { SchoolCard } from './Schools'
 import { useAsync } from '../lib/useAsync'
 import { BookGrid } from '../components/BookCard'
 import { Alert, Empty, Spinner } from '../components/ui'
@@ -17,6 +18,25 @@ function Section({ title, to, books }: { title: string; to: string; books: Book[
         <Link to={to} className="flex items-center gap-1 text-sm text-forest hover:underline">Ver todos <ArrowRight className="size-4" /></Link>
       </div>
       <BookGrid books={books} />
+    </section>
+  )
+}
+
+function SchoolsSection() {
+  const { data } = useAsync(fetchSchools, [])
+  if (!data?.length) return null
+  return (
+    <section className="mt-14">
+      <div className="mb-5 flex items-end justify-between">
+        <div>
+          <h2 className="font-serif text-2xl">Listas escolares</h2>
+          <p className="text-sm text-ink/60">Escolha o colégio e a série e compre a lista inteira de uma vez.</p>
+        </div>
+        <Link to="/escolas" className="flex shrink-0 items-center gap-1 text-sm text-forest hover:underline">Ver todos <ArrowRight className="size-4" /></Link>
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {data.slice(0, 6).map(s => <SchoolCard key={s.id} school={s} />)}
+      </div>
     </section>
   )
 }
@@ -66,6 +86,8 @@ export default function Home() {
           </div>
         ))}
       </section>
+
+      <SchoolsSection />
 
       {loading && <Spinner />}
       {error && <div className="mt-8"><Alert>{error}</Alert></div>}

@@ -340,6 +340,61 @@ insert into public.categories (name, slug) values
 on conflict (slug) do nothing;
 
 -- ---------------------------------------------------------------------
+-- Colégios e listas de material (livros por série)
+-- Pode rodar o arquivo inteiro de novo: tudo aqui é idempotente.
+-- ---------------------------------------------------------------------
+create table if not exists public.schools (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text not null unique,
+  logo_url text,
+  description text,
+  grades text[] not null default '{}',   -- séries na ordem em que aparecem no site
+  sort_order int not null default 0,
+  active boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.school_books (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id) on delete cascade,
+  book_id uuid not null references public.books(id) on delete cascade,
+  grade text not null,
+  quantity int not null default 1 check (quantity > 0),
+  created_at timestamptz not null default now(),
+  unique (school_id, book_id, grade)
+);
+
+create index if not exists school_books_school_idx on public.school_books(school_id);
+
+grant select on public.schools, public.school_books to anon, authenticated;
+grant insert, update, delete on public.schools, public.school_books to authenticated;
+
+alter table public.schools      enable row level security;
+alter table public.school_books enable row level security;
+
+drop policy if exists "colégios: leitura pública" on public.schools;
+create policy "colégios: leitura pública" on public.schools
+  for select using (active or public.is_admin());
+drop policy if exists "colégios: admin escreve" on public.schools;
+create policy "colégios: admin escreve" on public.schools
+  for all using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "listas: leitura pública" on public.school_books;
+create policy "listas: leitura pública" on public.school_books for select using (true);
+drop policy if exists "listas: admin escreve" on public.school_books;
+create policy "listas: admin escreve" on public.school_books
+  for all using (public.is_admin()) with check (public.is_admin());
+
+insert into public.schools (name, slug, logo_url, description, grades, sort_order) values
+  ('Colégio Prevest', 'colegio-prevest', '/escolas/prevest.png',
+   'Do 6º ano ao preparatório ENEM.',
+   array['6º ano', '7º ano', '8º ano', '9º ano', '1ª série', '2ª série', '3ª série', 'Preparatório ENEM'], 1),
+  ('Externato São José', 'externato-sao-jose', '/escolas/externato-sao-jose.jpg',
+   'Escola para toda a vida.', '{}', 2)
+on conflict (slug) do nothing;
+
+-- ---------------------------------------------------------------------
 -- Para virar admin: crie sua conta no site e depois rode
 --   update public.profiles set is_admin = true where id =
 --     (select id from auth.users where email = 'seu@email.com');

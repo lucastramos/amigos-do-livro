@@ -6,7 +6,9 @@ React + TypeScript + Tailwind CSS v4 + Supabase (banco, login e storage das capa
 
 **Loja:** início (destaques, ofertas, novidades, categorias), catálogo com busca/filtro/ordenação/paginação, página do livro, carrinho (salvo no navegador), login/cadastro/recuperar senha, checkout com entrega (CEP via ViaCEP) ou retirada, meus pedidos e resumo do pedido pelo WhatsApp.
 
-**Painel (`/admin`):** resumo (pedidos em aberto, vendas do mês, estoque baixo), pedidos com filtro por status e aviso ao cliente pelo WhatsApp, cadastro de livros com upload de capa, categorias.
+**Listas escolares (`/escolas`):** cada colégio com logo e lista de livros separada por série; o cliente desmarca o que já tem e coloca a lista inteira no carrinho.
+
+**Painel (`/admin`):** resumo (pedidos em aberto, vendas do mês, estoque baixo), pedidos com filtro por status e aviso ao cliente pelo WhatsApp, cadastro de livros com upload de capa, categorias, colégios (logo, séries e lista de livros de cada série).
 
 **Segurança:** o pedido é criado pela função `create_order` no banco, que recalcula preço, frete e estoque. O cliente não consegue alterar valores pelo navegador. RLS em todas as tabelas, e cancelar um pedido devolve o estoque.
 

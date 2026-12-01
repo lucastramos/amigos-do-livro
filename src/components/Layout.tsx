@@ -69,6 +69,7 @@ function Header() {
         <nav className="mx-auto flex max-w-6xl items-center gap-7 px-4 py-2">
           <NavLink to="/" end className={link}>Início</NavLink>
           <NavLink to="/catalogo" end className={link}>Catálogo</NavLink>
+          <NavLink to="/escolas" className={link}>Listas escolares</NavLink>
           <NavLink to="/catalogo?ofertas=1" className={link}>Ofertas</NavLink>
           <NavLink to="/contato" className={link}>Contato</NavLink>
           <div className="ml-auto w-72 lg:hidden"><SearchBox /></div>
@@ -80,6 +81,7 @@ function Header() {
           <nav className="flex flex-col gap-3" onClick={() => setOpen(false)}>
             <NavLink to="/" end className={link}>Início</NavLink>
             <NavLink to="/catalogo" end className={link}>Catálogo</NavLink>
+            <NavLink to="/escolas" className={link}>Listas escolares</NavLink>
             <NavLink to="/catalogo?ofertas=1" className={link}>Ofertas</NavLink>
             <NavLink to="/contato" className={link}>Contato</NavLink>
             {session && <button onClick={signOut} className="text-left text-sm font-semibold text-ink/75">Sair</button>}

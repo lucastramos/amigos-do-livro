@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import type { Book, Category } from '../types'
+import type { Book, Category, School, SchoolBook } from '../types'
 
 export const BOOK_SELECT = '*, categories(name, slug)'
 
@@ -53,4 +53,35 @@ export async function fetchBook(id: string): Promise<Book | null> {
   const { data, error } = await supabase.from('books').select(BOOK_SELECT).eq('id', id).maybeSingle()
   if (error) throw error
   return data as Book | null
+}
+
+// ---------------------------------------------------------------------
+// Colégios e listas
+// ---------------------------------------------------------------------
+export async function fetchSchools(): Promise<School[]> {
+  const { data, error } = await supabase.from('schools').select('*')
+    .eq('active', true).order('sort_order').order('name')
+  if (error) throw error
+  return (data ?? []) as School[]
+}
+
+export type SchoolWithList = School & { school_books: SchoolBook[] }
+
+export async function fetchSchool(by: { slug: string } | { id: string }): Promise<SchoolWithList | null> {
+  let query = supabase.from('schools').select(`*, school_books(*, books(${BOOK_SELECT}))`)
+  query = 'slug' in by ? query.eq('slug', by.slug) : query.eq('id', by.id)
+  const { data, error } = await query.maybeSingle()
+  if (error) throw error
+  return data as SchoolWithList | null
+}
+
+/** Agrupa a lista por série, na ordem cadastrada no colégio (séries avulsas vão ao fim). */
+export function groupByGrade(school: Pick<School, 'grades'>, items: SchoolBook[]) {
+  const order = [...school.grades]
+  for (const i of items) if (!order.includes(i.grade)) order.push(i.grade)
+  return order.map(grade => ({
+    grade,
+    items: items.filter(i => i.grade === grade)
+      .sort((a, b) => (a.books?.title ?? '').localeCompare(b.books?.title ?? '', 'pt-BR')),
+  }))
 }

@@ -52,4 +52,24 @@ export type Order = {
   order_items?: OrderItem[]
 }
 
-export type Profile = { id: string; full_name: string | null; phone: string | null; is_admin: boolean }
+export type School = {
+  id: string
+  name: string
+  slug: string
+  logo_url: string | null
+  description: string | null
+  grades: string[]
+  sort_order: number
+  active: boolean
+}
+
+export type SchoolBook = {
+  id: string
+  school_id: string
+  book_id: string
+  grade: string
+  quantity: number
+  books: Book | null
+}
+
+export type Profile ={ id: string; full_name: string | null; phone: string | null; is_admin: boolean }

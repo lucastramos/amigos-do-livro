@@ -15,6 +15,7 @@ import Login from './pages/Login'
 import Account from './pages/Account'
 import Contact from './pages/Contact'
 import { OrderDetail, OrdersList } from './pages/Orders'
+import { SchoolPage, SchoolsList } from './pages/Schools'
 
 // painel carregado sob demanda (clientes não baixam esse código)
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
@@ -23,6 +24,8 @@ const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'))
 const AdminBooks = lazy(() => import('./pages/admin/AdminBooks'))
 const BookForm = lazy(() => import('./pages/admin/BookForm'))
 const AdminCategories = lazy(() => import('./pages/admin/AdminCategories'))
+const AdminSchools = lazy(() => import('./pages/admin/AdminSchools'))
+const SchoolForm = lazy(() => import('./pages/admin/SchoolForm'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -42,6 +45,8 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="catalogo" element={<Catalog />} />
               <Route path="livro/:id" element={<BookDetail />} />
+              <Route path="escolas" element={<SchoolsList />} />
+              <Route path="escolas/:slug" element={<SchoolPage />} />
               <Route path="carrinho" element={<Cart />} />
               <Route path="contato" element={<Contact />} />
               <Route path="entrar" element={<Login />} />
@@ -56,6 +61,9 @@ export default function App() {
                 <Route path="livros/novo" element={<BookForm />} />
                 <Route path="livros/:id" element={<BookForm />} />
                 <Route path="categorias" element={<AdminCategories />} />
+                <Route path="escolas" element={<AdminSchools />} />
+                <Route path="escolas/novo" element={<SchoolForm />} />
+                <Route path="escolas/:id" element={<SchoolForm />} />
               </Route>
               <Route path="*" element={<Empty title="Página não encontrada"><Link to="/" className="text-forest underline">Voltar ao início</Link></Empty>} />
             </Route>

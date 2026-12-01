@@ -5,6 +5,7 @@ const tabs = [
   { to: '/admin/pedidos', label: 'Pedidos' },
   { to: '/admin/livros', label: 'Livros' },
   { to: '/admin/categorias', label: 'Categorias' },
+  { to: '/admin/escolas', label: 'Colégios' },
 ]
 
 export default function AdminLayout() {
