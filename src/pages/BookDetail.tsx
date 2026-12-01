@@ -28,7 +28,7 @@ export default function BookDetail() {
   if (loading) return <Spinner />
   if (error) return <Alert>{error}</Alert>
   const book = data?.book
-  if (!book || !book.active) return <Empty title="Livro não encontrado"><Link to="/catalogo" className="text-forest underline">Voltar ao catálogo</Link></Empty>
+  if (!book || !book.active) return <Empty page title="Livro não encontrado"><Link to="/catalogo" className="link-underline">Voltar ao catálogo</Link></Empty>
 
   const promo = book.promo_price != null && Number(book.promo_price) < Number(book.price)
   const inCart = items.find(i => i.book_id === book.id)?.quantity ?? 0
@@ -46,7 +46,9 @@ export default function BookDetail() {
 
   return (
     <>
-      <button onClick={() => nav(-1)} className="mb-6 flex items-center gap-1 text-sm text-ink/60 hover:text-ink"><ChevronLeft className="size-4" /> Voltar</button>
+      {/* se a pessoa chegou por um link direto, "Voltar" leva ao catálogo em vez de sair do site */}
+      <button onClick={() => ((window.history.state?.idx ?? 0) > 0 ? nav(-1) : nav('/catalogo'))}
+        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-forest hover:underline"><ChevronLeft className="size-4" /> Voltar</button>
       <div className="grid gap-10 md:grid-cols-[280px_1fr]">
         <div className="mx-auto w-full max-w-[280px]"><BookCover book={book} /></div>
         <div>
@@ -64,9 +66,9 @@ export default function BookDetail() {
           {book.stock > 0 ? (
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <div className="flex items-center rounded-lg border border-ink/15 bg-white">
-                <button className="p-2.5 disabled:opacity-30" disabled={qty <= 1} onClick={() => setQty(q => q - 1)} aria-label="Diminuir"><Minus className="size-4" /></button>
+                <button className="grid size-11 place-items-center disabled:opacity-30" disabled={qty <= 1} onClick={() => setQty(q => q - 1)} aria-label="Diminuir"><Minus className="size-4" /></button>
                 <span className="w-8 text-center text-sm">{qty}</span>
-                <button className="p-2.5 disabled:opacity-30" disabled={qty >= available} onClick={() => setQty(q => q + 1)} aria-label="Aumentar"><Plus className="size-4" /></button>
+                <button className="grid size-11 place-items-center disabled:opacity-30" disabled={qty >= available} onClick={() => setQty(q => q + 1)} aria-label="Aumentar"><Plus className="size-4" /></button>
               </div>
               <button onClick={addToCart} disabled={available <= 0} className="btn-primary px-6">
                 <ShoppingBag className="size-4" /> {available <= 0 ? 'Todo o estoque já está no carrinho' : 'Adicionar ao carrinho'}

@@ -50,7 +50,7 @@ export default function SchoolForm() {
   const set = <K extends keyof Form>(k: K, v: Form[K]) => { setSaved(false); setForm(f => ({ ...f, [k]: v })) }
 
   async function upload(file: File) {
-    if (!file.type.startsWith('image/')) return setError('Envie uma imagem (JPG, PNG, WebP ou SVG).')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) return setError('Envie uma imagem JPG, PNG ou WebP.')
     if (file.size > 3 * 1024 * 1024) return setError('Imagem muito grande (máx. 3 MB).')
     setUploading(true); setError(null)
     try {
@@ -141,10 +141,10 @@ export default function SchoolForm() {
 
         <div className="space-y-5">
           <div className="grid gap-4 sm:grid-cols-[1fr_120px]">
-            <div><label className="label">Nome do colégio *</label><input required className="input" value={form.name} onChange={e => set('name', e.target.value)} /></div>
-            <div><label className="label">Ordem</label><input type="number" className="input" value={form.sort_order} onChange={e => set('sort_order', e.target.value)} /></div>
+            <label className="block"><span className="label">Nome do colégio *</span><input required className="input" value={form.name} onChange={e => set('name', e.target.value)} /></label>
+            <label className="block"><span className="label">Ordem</span><input type="number" className="input" value={form.sort_order} onChange={e => set('sort_order', e.target.value)} /></label>
           </div>
-          <div><label className="label">Descrição curta</label><input className="input" placeholder="Ex.: Do 6º ano ao preparatório ENEM" value={form.description} onChange={e => set('description', e.target.value)} /></div>
+          <label className="block"><span className="label">Descrição curta</span><input className="input" placeholder="Ex.: Do 6º ano ao preparatório ENEM" value={form.description} onChange={e => set('description', e.target.value)} /></label>
 
           <div>
             <label className="label">Séries</label>
@@ -259,7 +259,7 @@ function BookList({ schoolId, grades, list, loading, error, reload }: {
                 {results.map(b => (
                   <li key={b.id}>
                     <button onClick={() => addBook(b)} className="flex w-full items-center gap-3 p-2.5 text-left hover:bg-paper/70">
-                      <div className="w-8 shrink-0"><BookCover book={b} className="text-[0px]" /></div>
+                      <div className="w-8 shrink-0"><BookCover book={b} compact /></div>
                       <span className="min-w-0 flex-1 text-sm">
                         <span className="block truncate font-medium">{b.title}</span>
                         <span className="block truncate text-xs text-ink/50">{b.author}{!b.active && ' · oculto na loja'}</span>
@@ -289,7 +289,7 @@ function BookList({ schoolId, grades, list, loading, error, reload }: {
                       <td className="p-3">
                         {i.books ? (
                           <Link to={`/admin/livros/${i.book_id}`} className="flex items-center gap-3">
-                            <div className="w-8 shrink-0"><BookCover book={i.books} className="text-[0px]" /></div>
+                            <div className="w-8 shrink-0"><BookCover book={i.books} compact /></div>
                             <span><span className="font-medium hover:text-forest">{i.books.title}</span><span className="block text-xs text-ink/50">{i.books.author}</span></span>
                           </Link>
                         ) : <span className="text-ink/50">Livro removido</span>}

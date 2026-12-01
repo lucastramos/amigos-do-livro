@@ -23,7 +23,9 @@ export type BookQuery = {
 export async function fetchBooks(opts: BookQuery = {}): Promise<{ books: Book[]; total: number }> {
   let query = supabase.from('books').select(BOOK_SELECT, { count: 'exact' }).eq('active', true)
   if (opts.q) {
-    const term = opts.q.replace(/[%,()]/g, ' ').trim()
+    // só letras, números, espaço, ponto, hífen e apóstrofo: impede injetar filtros na consulta
+    const term = opts.q.replace(/[^\p{L}\p{N}\s'.-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)
+    if (!term) return { books: [], total: 0 }
     query = query.or(`title.ilike.%${term}%,author.ilike.%${term}%,publisher.ilike.%${term}%,isbn.ilike.%${term}%`)
   }
   if (opts.categoryId) query = query.eq('category_id', opts.categoryId)

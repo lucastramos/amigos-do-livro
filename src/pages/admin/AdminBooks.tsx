@@ -46,7 +46,7 @@ export default function AdminBooks() {
                 <tr key={b.id} className="hover:bg-paper/60">
                   <td className="p-3">
                     <Link to={`/admin/livros/${b.id}`} className="flex items-center gap-3">
-                      <div className="w-9 shrink-0"><BookCover book={b} className="text-[0px]" /></div>
+                      <div className="w-9 shrink-0"><BookCover book={b} compact /></div>
                       <span><span className="font-medium hover:text-forest">{b.title}</span><span className="block text-xs text-ink/50">{b.author}</span></span>
                     </Link>
                   </td>

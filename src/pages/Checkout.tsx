@@ -37,7 +37,7 @@ export default function Checkout() {
     }
   }, [profile])
 
-  if (items.length === 0) return <Empty title="Seu carrinho está vazio"><Link to="/catalogo" className="text-forest underline">Explorar catálogo</Link></Empty>
+  if (items.length === 0) return <Empty page title="Seu carrinho está vazio"><Link to="/catalogo" className="text-forest underline">Explorar catálogo</Link></Empty>
 
   const shipping = shippingFor(method, subtotal)
   const total = subtotal + shipping
@@ -90,8 +90,8 @@ export default function Checkout() {
           <fieldset className="card space-y-4 p-5">
             <legend className="px-1 font-serif text-lg">Seus dados</legend>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div><label className="label">Nome</label><input required className="input" value={name} onChange={e => setName(e.target.value)} /></div>
-              <div><label className="label">WhatsApp</label><input required className="input" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} /></div>
+              <label className="block"><span className="label">Nome</span><input required className="input" value={name} onChange={e => setName(e.target.value)} /></label>
+              <label className="block"><span className="label">WhatsApp</span><input required className="input" inputMode="tel" value={phone} onChange={e => setPhone(e.target.value)} /></label>
             </div>
           </fieldset>
 
@@ -113,13 +113,13 @@ export default function Checkout() {
               <p className="text-sm text-ink/70">Retire em: <strong>{STORE.address}</strong> · {STORE.hours}. Avisamos quando estiver pronto.</p>
             ) : (
               <div className="grid gap-4 sm:grid-cols-6">
-                <div className="sm:col-span-2"><label className="label">CEP</label><input required className="input" inputMode="numeric" value={addr.cep} onChange={setA('cep')} onBlur={lookupCep} /></div>
-                <div className="sm:col-span-4"><label className="label">Rua</label><input required className="input" value={addr.street} onChange={setA('street')} /></div>
-                <div className="sm:col-span-2"><label className="label">Número</label><input required className="input" value={addr.number} onChange={setA('number')} /></div>
-                <div className="sm:col-span-4"><label className="label">Complemento</label><input className="input" value={addr.complement} onChange={setA('complement')} /></div>
-                <div className="sm:col-span-3"><label className="label">Bairro</label><input required className="input" value={addr.district} onChange={setA('district')} /></div>
-                <div className="sm:col-span-2"><label className="label">Cidade</label><input required className="input" value={addr.city} onChange={setA('city')} /></div>
-                <div className="sm:col-span-1"><label className="label">UF</label><input required maxLength={2} className="input uppercase" value={addr.state} onChange={setA('state')} /></div>
+                <label className="block sm:col-span-2"><span className="label">CEP</span><input required className="input" inputMode="numeric" value={addr.cep} onChange={setA('cep')} onBlur={lookupCep} /></label>
+                <label className="block sm:col-span-4"><span className="label">Rua</span><input required className="input" value={addr.street} onChange={setA('street')} /></label>
+                <label className="block sm:col-span-2"><span className="label">Número</span><input required className="input" value={addr.number} onChange={setA('number')} /></label>
+                <label className="block sm:col-span-4"><span className="label">Complemento</span><input className="input" value={addr.complement} onChange={setA('complement')} /></label>
+                <label className="block sm:col-span-3"><span className="label">Bairro</span><input required className="input" value={addr.district} onChange={setA('district')} /></label>
+                <label className="block sm:col-span-2"><span className="label">Cidade</span><input required className="input" value={addr.city} onChange={setA('city')} /></label>
+                <label className="block sm:col-span-1"><span className="label">UF</span><input required maxLength={2} className="input uppercase" value={addr.state} onChange={setA('state')} /></label>
                 {cepMsg && <p className="text-xs text-ink/60 sm:col-span-6">{cepMsg}</p>}
               </div>
             )}
@@ -132,8 +132,8 @@ export default function Checkout() {
                 <input type="radio" name="payment" className="accent-forest" checked={payment === p.id} onChange={() => setPayment(p.id)} /> {p.label}
               </label>
             ))}
-            <div><label className="label mt-2">Observações (opcional)</label>
-              <textarea className="input min-h-20" value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex.: embrulhar para presente" /></div>
+            <label className="block"><span className="label mt-2">Observações (opcional)</span>
+              <textarea className="input min-h-20" maxLength={1000} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex.: embrulhar para presente" /></label>
           </fieldset>
         </div>
 
@@ -151,6 +151,7 @@ export default function Checkout() {
           </div>
           {error && <Alert>{error}</Alert>}
           <button disabled={busy} className="btn-primary w-full">{busy ? 'Enviando…' : 'Confirmar pedido'}</button>
+          <Link to="/carrinho" className="flex min-h-11 items-center justify-center text-sm font-semibold text-forest hover:underline">Voltar ao carrinho</Link>
           <p className="text-xs text-ink/50">Preços e estoque são confirmados no momento do pedido.</p>
         </aside>
       </form>

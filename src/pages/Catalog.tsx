@@ -5,6 +5,7 @@ import { BookGrid } from '../components/BookCard'
 import { Alert, Empty, PageTitle, Spinner } from '../components/ui'
 
 const PAGE_SIZE = 20
+const chip = 'inline-flex min-h-11 w-full items-center whitespace-nowrap rounded-full border px-4 text-left text-sm md:min-h-10 md:rounded-md md:px-3'
 
 export default function Catalog() {
   const [params, setParams] = useSearchParams()
@@ -41,17 +42,17 @@ export default function Catalog() {
       <aside className="space-y-6">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink/50">Categorias</p>
-          <ul className="flex flex-wrap gap-1.5 md:flex-col md:gap-0.5">
-            <li><button onClick={() => set('categoria', null)}
-              className={`rounded px-2 py-1 text-left text-sm ${!categoria ? 'bg-forest text-paper' : 'hover:bg-ink/5'}`}>Todas</button></li>
+          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-col md:gap-0.5 md:overflow-visible md:px-0">
+            <li className="shrink-0"><button onClick={() => set('categoria', null)} aria-pressed={!categoria}
+              className={`${chip} ${!categoria ? 'border-forest bg-forest font-semibold text-white' : 'border-ink/20 bg-white hover:bg-ink/5 md:border-transparent'}`}>Todas</button></li>
             {cats.data?.map(c => (
-              <li key={c.id}><button onClick={() => set('categoria', c.slug)}
-                className={`rounded px-2 py-1 text-left text-sm ${categoria === c.slug ? 'bg-forest text-paper' : 'hover:bg-ink/5'}`}>{c.name}</button></li>
+              <li key={c.id} className="shrink-0"><button onClick={() => set('categoria', c.slug)} aria-pressed={categoria === c.slug}
+                className={`${chip} ${categoria === c.slug ? 'border-forest bg-forest font-semibold text-white' : 'border-ink/20 bg-white hover:bg-ink/5 md:border-transparent'}`}>{c.name}</button></li>
             ))}
           </ul>
         </div>
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={ofertas} onChange={e => set('ofertas', e.target.checked ? '1' : null)} className="accent-forest" />
+        <label className="flex min-h-11 items-center gap-2 text-sm">
+          <input type="checkbox" checked={ofertas} onChange={e => set('ofertas', e.target.checked ? '1' : null)} className="size-5 accent-forest" />
           Só ofertas
         </label>
       </aside>
@@ -59,7 +60,7 @@ export default function Catalog() {
       <div>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <PageTitle sub={books.data ? `${books.data.total} ${books.data.total === 1 ? 'livro' : 'livros'}` : undefined}>{title}</PageTitle>
-          <select value={sort} onChange={e => set('ordem', e.target.value)} className="input mb-6 w-auto">
+          <select value={sort} onChange={e => set('ordem', e.target.value)} className="input mb-6 w-auto" aria-label="Ordenar por">
             <option value="recentes">Mais recentes</option>
             <option value="titulo">Título (A–Z)</option>
             <option value="menor_preco">Menor preço</option>

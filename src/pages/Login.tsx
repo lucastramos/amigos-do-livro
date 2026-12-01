@@ -58,13 +58,13 @@ export default function Login() {
       <form onSubmit={submit} className="card space-y-4 p-6">
         {mode === 'cadastrar' && (
           <>
-            <div><label className="label">Nome completo</label><input required className="input" value={form.name} onChange={up('name')} /></div>
-            <div><label className="label">WhatsApp</label><input required className="input" inputMode="tel" placeholder="(62) 99999-9999" value={form.phone} onChange={up('phone')} /></div>
+            <label className="block"><span className="label">Nome completo</span><input required className="input" value={form.name} onChange={up('name')} /></label>
+            <label className="block"><span className="label">WhatsApp</span><input required className="input" inputMode="tel" placeholder="(62) 99999-9999" value={form.phone} onChange={up('phone')} /></label>
           </>
         )}
-        <div><label className="label">E-mail</label><input required type="email" className="input" value={form.email} onChange={up('email')} /></div>
+        <label className="block"><span className="label">E-mail</span><input required type="email" className="input" value={form.email} onChange={up('email')} /></label>
         {mode !== 'recuperar' && (
-          <div><label className="label">Senha</label><input required type="password" minLength={6} className="input" value={form.password} onChange={up('password')} /></div>
+          <label className="block"><span className="label">Senha</span><input required type="password" minLength={8} className="input" value={form.password} onChange={up('password')} /></label>
         )}
         {msg && <Alert tone={msg.tone}>{msg.text}</Alert>}
         <button disabled={busy} className="btn-primary w-full">{busy ? 'Aguarde…' : mode === 'entrar' ? 'Entrar' : mode === 'cadastrar' ? 'Criar conta' : 'Enviar link'}</button>

@@ -147,8 +147,23 @@ begin
   if auth.uid() is null then
     raise exception 'Faça login para finalizar o pedido';
   end if;
-  if jsonb_array_length(items) = 0 then
+  if items is null or jsonb_typeof(items) <> 'array' or jsonb_array_length(items) = 0 then
     raise exception 'Carrinho vazio';
+  end if;
+  if jsonb_array_length(items) > 60 then
+    raise exception 'Pedido com itens demais. Fale com a gente pelo WhatsApp.';
+  end if;
+  if p_payment_method not in ('pix', 'cartao_retirada', 'dinheiro') then
+    raise exception 'Forma de pagamento inválida';
+  end if;
+  if length(coalesce(p_customer_name, '')) > 120 or length(coalesce(p_customer_phone, '')) > 30
+     or length(coalesce(p_notes, '')) > 1000 or length(coalesce(p_address::text, '')) > 1000 then
+    raise exception 'Dados do pedido muito longos';
+  end if;
+  -- freio contra abuso: no máximo 5 pedidos a cada 10 minutos por conta
+  if (select count(*) from public.orders
+       where user_id = auth.uid() and created_at > now() - interval '10 minutes') >= 5 then
+    raise exception 'Muitos pedidos em pouco tempo. Aguarde alguns minutos ou fale com a gente pelo WhatsApp.';
   end if;
   if p_delivery_method not in ('entrega', 'retirada') then
     raise exception 'Forma de entrega inválida';
@@ -169,7 +184,7 @@ begin
 
   for v_item in select * from jsonb_array_elements(items) loop
     v_qty := (v_item->>'quantity')::int;
-    if v_qty is null or v_qty <= 0 then
+    if v_qty is null or v_qty <= 0 or v_qty > 50 then
       raise exception 'Quantidade inválida';
     end if;
 
@@ -272,6 +287,12 @@ begin
   return new;
 end $$;
 
+-- limita o tamanho dos campos que o próprio cliente pode editar
+do $$ begin
+  alter table public.profiles add constraint profiles_sizes_chk
+    check (length(coalesce(full_name, '')) <= 120 and length(coalesce(phone, '')) <= 30);
+exception when duplicate_object then null; end $$;
+
 drop trigger if exists profiles_protect_admin on public.profiles;
 create trigger profiles_protect_admin before update on public.profiles
   for each row execute function public.protect_is_admin();
@@ -313,6 +334,12 @@ create policy "itens: dono ou admin lê" on public.order_items
 insert into storage.buckets (id, name, public)
 values ('covers', 'covers', true)
 on conflict (id) do nothing;
+
+-- só imagens comuns (sem SVG, que pode carregar script) e no máximo 3 MB
+update storage.buckets
+   set allowed_mime_types = array['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+       file_size_limit = 3145728
+ where id = 'covers';
 
 drop policy if exists "capas: leitura pública" on storage.objects;
 create policy "capas: leitura pública" on storage.objects
@@ -381,7 +408,9 @@ create policy "colégios: admin escreve" on public.schools
   for all using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "listas: leitura pública" on public.school_books;
-create policy "listas: leitura pública" on public.school_books for select using (true);
+create policy "listas: leitura pública" on public.school_books for select using (
+  public.is_admin() or exists (select 1 from public.schools s where s.id = school_id and s.active)
+);
 drop policy if exists "listas: admin escreve" on public.school_books;
 create policy "listas: admin escreve" on public.school_books
   for all using (public.is_admin()) with check (public.is_admin());

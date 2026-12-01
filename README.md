@@ -10,7 +10,18 @@ React + TypeScript + Tailwind CSS v4 + Supabase (banco, login e storage das capa
 
 **Painel (`/admin`):** resumo (pedidos em aberto, vendas do mês, estoque baixo), pedidos com filtro por status e aviso ao cliente pelo WhatsApp, cadastro de livros com upload de capa, categorias, colégios (logo, séries e lista de livros de cada série).
 
-**Segurança:** o pedido é criado pela função `create_order` no banco, que recalcula preço, frete e estoque. O cliente não consegue alterar valores pelo navegador. RLS em todas as tabelas, e cancelar um pedido devolve o estoque.
+**Segurança:** o pedido é criado pela função `create_order` no banco, que recalcula preço, frete e estoque. O cliente não consegue alterar valores pelo navegador. RLS em todas as tabelas, e cancelar um pedido devolve o estoque. O banco também valida forma de pagamento, tamanho dos campos e quantidades, e limita a 5 pedidos a cada 10 minutos por conta. Upload só aceita JPG/PNG/WebP/AVIF de até 3 MB. O `vercel.json` envia cabeçalhos de segurança (CSP, HSTS, anti-clickjacking, nosniff).
+
+### Configurar no painel do Supabase (não dá para fazer pelo código)
+
+- **Authentication → Providers → Email:** senha mínima de **8** caracteres e "Prevent use of leaked passwords" ligado; "Confirm email" ligado.
+- **Authentication → Rate Limits:** mantenha os limites padrão de envio de e-mail e de login.
+- **Authentication → URL Configuration:** coloque o domínio do site em Site URL e Redirect URLs.
+- Se usar um domínio próprio para o Supabase (em vez de `*.supabase.co`), acrescente-o em `connect-src` e `img-src` no `vercel.json`.
+
+## Testes
+
+`npm test` roda 101 testes de usabilidade, navegação e segurança em dois tamanhos de celular (202 execuções), na versão de produção do site, com o banco simulado. Usa o Microsoft Edge instalado no computador. Relatório em `test-report/index.html`.
 
 ## Como rodar
 
@@ -29,7 +40,7 @@ React + TypeScript + Tailwind CSS v4 + Supabase (banco, login e storage das capa
 
 - `src/config.ts`: nome, WhatsApp, e-mail, endereço, horário, frete e formas de pagamento.
 - **Frete:** o valor cobrado vem da função `calc_shipping` em `schema.sql`. Se mudar no config, mude lá também.
-- Cores e fontes: `src/index.css` (bloco `@theme`).
+- Cores e fontes: `src/index.css` (bloco `@theme`). A fonte é a do sistema (Segoe UI no Windows), sem download.
 
 ## Deploy
 

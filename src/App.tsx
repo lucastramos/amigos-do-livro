@@ -7,15 +7,39 @@ import { RequireAdmin, RequireAuth } from './components/Guards'
 import { Empty, Spinner } from './components/ui'
 import { STORE } from './config'
 import Home from './pages/Home'
-import Catalog from './pages/Catalog'
-import BookDetail from './pages/BookDetail'
-import Cart from './pages/Cart'
-import Checkout from './pages/Checkout'
-import Login from './pages/Login'
-import Account from './pages/Account'
-import Contact from './pages/Contact'
-import { OrderDetail, OrdersList } from './pages/Orders'
-import { SchoolPage, SchoolsList } from './pages/Schools'
+
+// páginas carregadas sob demanda: a primeira visita baixa só o necessário para a página inicial
+const pages = {
+  Catalog: () => import('./pages/Catalog'),
+  BookDetail: () => import('./pages/BookDetail'),
+  Cart: () => import('./pages/Cart'),
+  Checkout: () => import('./pages/Checkout'),
+  Login: () => import('./pages/Login'),
+  Account: () => import('./pages/Account'),
+  Contact: () => import('./pages/Contact'),
+  Orders: () => import('./pages/Orders'),
+  Schools: () => import('./pages/Schools'),
+}
+const Catalog = lazy(pages.Catalog)
+const BookDetail = lazy(pages.BookDetail)
+const Cart = lazy(pages.Cart)
+const Checkout = lazy(pages.Checkout)
+const Login = lazy(pages.Login)
+const Account = lazy(pages.Account)
+const Contact = lazy(pages.Contact)
+const OrdersList = lazy(() => pages.Orders().then(m => ({ default: m.OrdersList })))
+const OrderDetail = lazy(() => pages.Orders().then(m => ({ default: m.OrderDetail })))
+const SchoolsList = lazy(() => pages.Schools().then(m => ({ default: m.SchoolsList })))
+const SchoolPage = lazy(() => pages.Schools().then(m => ({ default: m.SchoolPage })))
+
+// depois que a página inicial abre, baixa o resto em segundo plano para a navegação ficar instantânea
+function usePrefetchPages() {
+  useEffect(() => {
+    const run = () => Object.values(pages).forEach(load => load().catch(() => {}))
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
+    if (w.requestIdleCallback) w.requestIdleCallback(run); else setTimeout(run, 2000)
+  }, [])
+}
 
 // painel carregado sob demanda (clientes não baixam esse código)
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
@@ -35,6 +59,7 @@ function ScrollToTop() {
 
 export default function App() {
   useEffect(() => { document.title = STORE.name }, [])
+  usePrefetchPages()
   return (
     <BrowserRouter>
       <AuthProvider>
@@ -65,7 +90,7 @@ export default function App() {
                 <Route path="escolas/novo" element={<SchoolForm />} />
                 <Route path="escolas/:id" element={<SchoolForm />} />
               </Route>
-              <Route path="*" element={<Empty title="Página não encontrada"><Link to="/" className="text-forest underline">Voltar ao início</Link></Empty>} />
+              <Route path="*" element={<Empty page title="Página não encontrada"><Link to="/" className="text-forest underline">Voltar ao início</Link></Empty>} />
             </Route>
           </Routes>
         </CartProvider>

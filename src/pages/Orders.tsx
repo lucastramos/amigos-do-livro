@@ -53,8 +53,8 @@ export function OrderDetail() {
   }, [id])
 
   if (loading) return <Spinner />
-  if (error) return <Alert>{error}</Alert>
-  if (!data) return <Empty title="Pedido não encontrado" />
+  if (error) return <><Alert>{error}</Alert><Link to="/pedidos" className="mt-4 inline-flex min-h-11 items-center link-underline">Ver meus pedidos</Link></>
+  if (!data) return <Empty page title="Pedido não encontrado"><Link to="/pedidos" className="link-underline">Ver meus pedidos</Link></Empty>
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">

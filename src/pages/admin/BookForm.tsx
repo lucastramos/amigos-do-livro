@@ -57,7 +57,7 @@ export default function BookForm() {
   })
 
   async function upload(file: File) {
-    if (!file.type.startsWith('image/')) return setError('Envie uma imagem (JPG, PNG ou WebP).')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) return setError('Envie uma imagem JPG, PNG ou WebP.')
     if (file.size > 3 * 1024 * 1024) return setError('Imagem muito grande (máx. 3 MB).')
     setUploading(true); setError(null)
     try {
@@ -122,28 +122,28 @@ export default function BookForm() {
 
       <div className="space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="sm:col-span-2"><label className="label">Título *</label><input required className="input" {...bind('title')} /></div>
-          <div><label className="label">Autor(a) *</label><input required className="input" {...bind('author')} /></div>
-          <div><label className="label">Editora</label><input className="input" {...bind('publisher')} /></div>
-          <div><label className="label">ISBN</label><input className="input" inputMode="numeric" {...bind('isbn')} /></div>
+          <label className="block sm:col-span-2"><span className="label">Título *</span><input required className="input" {...bind('title')} /></label>
+          <label className="block"><span className="label">Autor(a) *</span><input required className="input" {...bind('author')} /></label>
+          <label className="block"><span className="label">Editora</span><input className="input" {...bind('publisher')} /></label>
+          <label className="block"><span className="label">ISBN</span><input className="input" inputMode="numeric" {...bind('isbn')} /></label>
           <div>
             <label className="label">Categoria</label>
-            <select className="input" {...bind('category_id')}>
+            <select aria-label="Categoria" className="input" {...bind('category_id')}>
               <option value="">Sem categoria</option>
               {cats.data?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
-          <div><label className="label">Ano</label><input type="number" className="input" {...bind('year')} /></div>
-          <div><label className="label">Páginas</label><input type="number" min={1} className="input" {...bind('pages')} /></div>
+          <label className="block"><span className="label">Ano</span><input type="number" className="input" {...bind('year')} /></label>
+          <label className="block"><span className="label">Páginas</span><input type="number" min={1} className="input" {...bind('pages')} /></label>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="label">Preço (R$) *</label><input required inputMode="decimal" className="input" placeholder="49,90" {...bind('price')} /></div>
-          <div><label className="label">Preço promocional</label><input inputMode="decimal" className="input" placeholder="opcional" {...bind('promo_price')} /></div>
-          <div><label className="label">Estoque *</label><input required type="number" min={0} className="input" {...bind('stock')} /></div>
+          <label className="block"><span className="label">Preço (R$) *</span><input required inputMode="decimal" className="input" placeholder="49,90" {...bind('price')} /></label>
+          <label className="block"><span className="label">Preço promocional</span><input inputMode="decimal" className="input" placeholder="opcional" {...bind('promo_price')} /></label>
+          <label className="block"><span className="label">Estoque *</span><input required type="number" min={0} className="input" {...bind('stock')} /></label>
         </div>
 
-        <div><label className="label">Sinopse</label><textarea className="input min-h-36" {...bind('description')} /></div>
+        <label className="block"><span className="label">Sinopse</span><textarea className="input min-h-36" {...bind('description')} /></label>
 
         <div className="flex flex-wrap gap-6 text-sm">
           <label className="flex items-center gap-2"><input type="checkbox" className="accent-forest" checked={form.active} onChange={e => set('active', e.target.checked)} /> Visível na loja</label>

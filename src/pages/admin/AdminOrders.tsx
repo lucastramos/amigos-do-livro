@@ -62,7 +62,7 @@ export default function AdminOrders() {
                 <div className="flex flex-wrap items-end gap-3">
                   <div>
                     <label className="label">Alterar status</label>
-                    <select className="input w-auto" value={o.status} disabled={o.status === 'cancelado'}
+                    <select aria-label="Alterar status" className="input w-auto" value={o.status} disabled={o.status === 'cancelado'}
                       onChange={e => changeStatus(o, e.target.value as OrderStatus)}>
                       {STATUSES.map(s => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
                     </select>
