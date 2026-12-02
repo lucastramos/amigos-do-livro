@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /carrinho
+Disallow: /checkout
+Disallow: /conta
+Disallow: /pedidos
+Disallow: /entrar
+
+Sitemap: https://amigos-do-livro.vercel.app/sitemap.xml
